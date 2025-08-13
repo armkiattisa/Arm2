@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Buddy – Full Web</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#4facfe">
+</head>
+<body>
+  <header>
+    <img src="./assets/logo.svg" alt="logo">
+    <div class="title">
+      <h1>AI Buddy</h1>
+      <div class="chips">
+        <span class="chip">OpenAI</span><span class="chip">Runway</span><span class="chip">Pika</span><span class="chip">Mock fallback</span>
+      </div>
+    </div>
+    <button id="btnSettings" class="ghost">⚙️ Settings</button>
+  </header>
+
+  <main>
+    <section class="left card">
+      <h3>แชทกับ AI (Streaming)</h3>
+      <div id="chat" class="chat"></div>
+      <div class="composer">
+        <textarea id="chatInput" placeholder="พิมพ์ข้อความ... (Enter = ส่ง)"></textarea>
+        <button id="btnSend">ส่ง</button>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <h3>สร้างรูป (Text → Image)</h3>
+        <div class="row">
+          <input id="imgPrompt" placeholder="เช่น: thai street food at night, cinematic 4k">
+          <div class="row2">
+            <button id="btnGenImg">สร้างรูป</button>
+            <button class="ghost" id="btnClearImg">ล้าง</button>
+          </div>
+          <div class="preview"><img id="imgOut"></div>
+          <div class="note">ไม่มีคีย์ = สร้างรูปแบบ Mock</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ภาพ → วิดีโอ (Image → Video)</h3>
+        <div class="row">
+          <input id="vidImageUrl" placeholder="ลิงก์ภาพ (ไม่บังคับ)">
+          <input id="vidPrompt" placeholder="prompt การเคลื่อนไหว เช่น slow pan, dreamy vibe">
+          <div class="row2">
+            <select id="provider"><option value="runway">Runway</option><option value="pika">Pika</option><option value="mock">Mock</option></select>
+            <button id="btnMakeVid">สร้างวิดีโอ</button>
+          </div>
+          <input id="backendUrl" placeholder="(แนะนำ) ใส่ URL Backend Proxy เช่น https://your-app.onrender.com">
+          <button id="btnSaveBackend" class="ghost">บันทึก Backend URL</button>
+          <div id="task" class="note">สถานะงาน: -</div>
+          <div class="preview"><video id="vidOut" controls></video></div>
+          <div class="note small">หมายเหตุ: เรียก Runway/Pika ตรงอาจติด CORS — ใส่ Backend URL จะเสถียรกว่า</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="sheet">
+      <h2>Settings</h2>
+      <div class="grid">
+        <div class="row">
+          <label>โหมด</label>
+          <select id="mode"><option value="mock">Mock (ฟรี)</option><option value="real">Real API</option></select>
+        </div>
+        <div class="row">
+          <label>Default Video Provider</label>
+          <select id="default_video_provider"><option value="runway">Runway</option><option value="pika">Pika</option><option value="mock">Mock</option></select>
+        </div>
+      </div>
+
+      <h4>OpenAI</h4>
+      <div class="grid">
+        <div class="row"><label>API Key</label><input id="openai_key" placeholder="sk-..."></div>
+        <div class="row"><label>Chat Model</label><input id="openai_model" placeholder="gpt-4o-mini"></div>
+      </div>
+      <div class="grid">
+        <div class="row"><label>Image Model</label><input id="openai_image_model" placeholder="gpt-image-1"></div>
+        <div class="row"><label>Proxy URL (ถ้ามี)</label><input id="proxy_url" placeholder="https://your-backend.example.com"></div>
+      </div>
+
+      <h4>Video</h4>
+      <div class="grid">
+        <div class="row"><label>Runway API Key</label><input id="runway_key" placeholder="rw_..."></div>
+        <div class="row"><label>Pika API Key</label><input id="pika_key" placeholder="pk_..."></div>
+      </div>
+
+      <div class="actions">
+        <button id="btnCancel" class="ghost">ยกเลิก</button>
+        <button id="btnSave">บันทึก</button>
+      </div>
+      <div class="note small">คีย์ทั้งหมดเก็บเฉพาะในเบราว์เซอร์ของคุณ (localStorage)</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script> if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); } </script>
+</body>
+</html>

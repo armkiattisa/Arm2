@@ -1,0 +1,9 @@
+{
+  "name": "AI Buddy \u2013 Full Web",
+  "short_name": "AI Buddy",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#4facfe",
+  "icons": []
+}
